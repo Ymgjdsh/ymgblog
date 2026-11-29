@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="github-dark" data-light-theme="github-light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script>(function(){var p=window.location.pathname;if(p==='/yinglaoqi/'||p==='/yinglaoqi'){history.replaceState(null,'','/yinglaoqi/index.html');}else if(/page\d+\.html/.test(p)){window.addEventListener('load',function(){setTimeout(function(){var b=document.body;if(!b.getAttribute('style')||b.getAttribute('style').indexOf('background')===-1){var saved=window.location.href;history.replaceState(null,'',saved.replace(/page\d+\.html/,'index.html'));var s=document.createElement('script');s.src='https://blog.154451.xyz/assets/yifantheme.js?_r='+Date.now();s.onload=function(){setTimeout(function(){history.replaceState(null,'',saved)},200)};document.head.appendChild(s)}},600)});}})();</script><link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css'><style>body{animation:_gfade .65s ease-out;scroll-behavior:smooth}@keyframes _gfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.Box-row{transition:transform .25s ease,box-shadow .25s ease,background .25s ease!important;border-radius:8px!important}.Box-row:hover{transform:translateX(6px)!important;background:rgba(99,179,237,.09)!important;box-shadow:0 3px 18px rgba(0,0,0,.13)!important}.Label{transition:transform .18s ease,box-shadow .18s ease!important;cursor:pointer!important}.Label:hover{transform:scale(1.1)!important;box-shadow:0 3px 10px rgba(0,0,0,.22)!important}.btn{transition:transform .2s ease,box-shadow .2s ease!important}.btn:hover{transform:translateY(-2px)!important;box-shadow:0 5px 14px rgba(0,0,0,.16)!important}::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#d6b1e6,#99ccf0);border-radius:3px}::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#cfabc9,#c2f2ca)}.postTitle{animation:_gslide .5s ease-out}@keyframes _gslide{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}img[src*='avatars.githubusercontent']{animation:_gfloat 3.5s ease-in-out infinite!important}@keyframes _gfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}.markdown-body img{transition:transform .3s ease,box-shadow .3s ease!important;border-radius:8px!important}.markdown-body img:hover{transform:scale(1.025)!important;box-shadow:0 10px 28px rgba(0,0,0,.22)!important}.aplayer.aplayer-fixed{z-index:99999!important}.aplayer.aplayer-fixed .aplayer-body{background:rgba(255,255,255,.88)!important;backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;border-radius:0 12px 12px 0!important;box-shadow:0 8px 32px rgba(0,0,0,.28)!important}.aplayer .aplayer-bar .aplayer-played{background:linear-gradient(90deg,#d6b1e6,#99ccf0)!important}.aplayer .aplayer-bar .aplayer-loaded{background:rgba(214,177,230,.3)!important}.aplayer .aplayer-volume-bar-wrap .aplayer-volume-bar .aplayer-volume{background:#99ccf0!important}.aplayer .aplayer-music .aplayer-title{color:#7b5ea7!important;font-weight:500!important}.aplayer.aplayer-fixed .aplayer-miniswitcher{background:linear-gradient(135deg,#d6b1e6,#99ccf0)!important;border-radius:0 8px 8px 0!important}#GmeekTOC{position:fixed!important;right:0!important;left:auto!important;top:50%!important;transform:translateY(-50%)!important;width:160px!important;max-height:70vh!important;overflow-y:auto!important;z-index:1000!important;background:rgba(255,255,255,0.93)!important;padding:10px 8px 10px 10px!important;border-radius:10px 0 0 10px!important;box-shadow:-2px 0 14px rgba(0,0,0,0.12)!important;font-size:12px!important;line-height:1.6!important;word-break:break-all!important}.cat-backtotop{position:fixed!important;right:16px!important;left:auto!important;bottom:90px!important;z-index:99998!important;display:block!important}@media (max-width:1100px){#GmeekTOC{display:none!important}}.markdown-body{margin-left:auto!important;padding-left:initial!important}</style><script src='https://blog.154451.xyz/assets/GmeekBSZ.js'></script><script src='https://blog.154451.xyz/assets/yifantheme.js'></script><script src='https://blog.154451.xyz/assets/live2d.js'></script><script src='https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js'></script><script>window.MetingJSConfig={api:'https://meting.qjqq.cn/?server=:server&type=:type&id=:id&r=:r'};</script><script src='https://cdn.jsdelivr.net/npm/meting@2.0.1/dist/Meting.min.js'></script><script>document.addEventListener('DOMContentLoaded',function(){var m=document.createElement('meting-js');m.setAttribute('server','netease');m.setAttribute('type','playlist');m.setAttribute('id','17742189666');m.setAttribute('fixed','true');m.setAttribute('autoplay','false');m.setAttribute('loop','all');m.setAttribute('order','random');m.setAttribute('volume','0.7');m.setAttribute('theme','#d6b1e6');m.setAttribute('mutex','true');m.setAttribute('preload','auto');m.setAttribute('list-folded','true');document.body.appendChild(m);});</script>
+    <link rel="icon" href="https://pic1.imgdb.cn/item/677a0ee9d0e0a243d4ef1841.jpg">
+<meta name="description" content="# SDGB 舞萌 DX 懒人包完全问题解决技术指南
+
+> [!WARNING]  
+> **下载提醒**：此一般程度的垃圾教程并不直接提供 SDGB 懒人包下载链接，需要的朋友可以留意评论区（或发我 SDEZ 1.66）。">
+<meta property="og:title" content="舞萌dx SDGB I hdd食用教程 (屑作">
+<meta property="og:description" content="# SDGB 舞萌 DX 懒人包完全问题解决技术指南
+
+> [!WARNING]  
+> **下载提醒**：此一般程度的垃圾教程并不直接提供 SDGB 懒人包下载链接，需要的朋友可以留意评论区（或发我 SDEZ 1.66）。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ymgjdsh.github.io/ymgblog//post/wu-meng-dx%20SDGB%20I%20hdd-shi-yong-jiao-cheng-%20%28-xie-zuo.html">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/Meekdai/meekdai.github.io/logo64.jpg">
+<title>舞萌dx SDGB I hdd食用教程 (屑作</title>
+<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+.copy-feedback {
+    display: none;
+    position: absolute;
+    top: 10px;
+    right: 50px;
+    color: var(--color-fg-on-emphasis);
+    background-color: var(--color-fg-muted);
+    border-radius: 3px;
+    padding: 5px 8px;
+    font-size: 12px;
+}
+</style>
+<style>.markdown-alert{padding:0.5rem 1rem;margin-bottom:1rem;border-left:.25em solid var(--borderColor-default,var(--color-border-default));}.markdown-alert .markdown-alert-title {display:flex;font-weight:var(--base-text-weight-medium,500);align-items:center;line-height:1;}.markdown-alert>:first-child {margin-top:0;}.markdown-alert>:last-child {margin-bottom:0;}</style><style>.markdown-alert.markdown-alert-warning {border-left-color:var(--borderColor-attention-emphasis, var(--color-attention-emphasis));background-color:var(--color-attention-subtle);}.markdown-alert.markdown-alert-warning .markdown-alert-title {color: var(--fgColor-attention,var(--color-attention-fg));}</style>
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">舞萌dx SDGB I hdd食用教程 (屑作</h1>
+<div class="title-right">
+    <a href="https://ymgjdsh.github.io/ymgblog/" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题"style="display:none;">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><h1>SDGB 舞萌 DX 懒人包完全问题解决技术指南</h1>
+<div class="markdown-alert markdown-alert-warning"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-alert mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Warning</p><p><strong>下载提醒</strong>：此一般程度的垃圾教程并不直接提供 SDGB 懒人包下载链接，需要的朋友可以留意评论区（或发我 SDEZ 1.66）。<br>
+如果你是自己拼的包，建议先阅读我的另一篇<a href="https://ymgjdsh.github.io/yinglaoqi/post/SDGB-de-jie-bao-2026%20maimai%20HDD%20.html" rel="nofollow">文章</a>，了解 Package 基本构造（不提供 .app 资源，这个东西其实不难找）。</p>
+</div>
+<p><a id="user-content-download"></a></p>
+<h2>📦 下载与存放</h2>
+<h3>123 云盘问题</h3>
+<p>123下载需要付款？建议购买临时会员下载，目前123封锁了直链访问权，脚本失效了。</p>
+<h3>存放规则</h3>
+<p>下载后请存放到D盘，路径不可有中文。</p>
+<hr>
+<p><a id="user-content-start"></a></p>
+<h2>1️⃣ 如何启动游戏？</h2>
+<p>双击点击启动乌蒙dx.exe即可。<br>
+游戏内每个键都对应了不同的字母，比如Z,C,X等等，自己都按一遍就知道是哪个键了。</p>
+<p><strong>如何投币？（aquamai）</strong><br>
+按大键盘上<code class="notranslate">+</code>进行投币（也有可能是<code class="notranslate">8</code>），大键盘<code class="notranslate">7</code>为测试键。</p>
+<p><strong>游戏启动没反应 / bat 打不开怎么办？</strong></p>
+<ul>
+<li>文件路径不能有中文</li>
+<li>请使用start.bat</li>
+<li>关闭杀毒软件</li>
+<li>游戏助手关一关</li>
+<li>Win7及以下无法打开</li>
+<li>某些手台不支持（？）</li>
+<li>你的windows10时区不是中国</li>
+<li>你没有以管理员运行start.bat</li>
+<li>网络问题无解，版本更新，slim.ver缺失</li>
+</ul>
+<p>反正你按照我这个顺序逐一排查就对了。</p>
+<hr>
+<p><a id="user-content-env"></a></p>
+<h2>2️⃣ 提示 odd xxxxx 找不到 sc 指令？？？</h2>
+<p>你的系统环境变量出了问题。去控制中心 → 高级设置 → 环境变量，Path里面看看 <code class="notranslate">%systemroot%</code> 是否完整。</p>
+<hr>
+<p><a id="user-content-network"></a></p>
+<h2>3️⃣ 咋是灰网啊我去</h2>
+<p>如果你进入游戏的时候显示net坏，那么就是没有绿网。</p>
+<p><strong>修复步骤</strong>：<br>
+如下路径 <code class="notranslate">C:\Windows\System32\drivers\etc</code> 找到 hosts文件，记事本打开，把里面东西全删了，改成下面这些：</p>
+<pre class="notranslate"><code class="notranslate">129.28.248.89 wq.sys-all.cn
+81.71.193.236 ai.sys-all.cn
+42.193.74.107 wi.sys-all.cn
+81.70.119.195 at.sys-all.cn
+</code></pre>
+<p>然后保存，再打开你的start.bat。关闭所有可能存在在你网络环境的vpn。</p>
+<hr>
+<p><a id="user-content-stuck"></a></p>
+<h2>4️⃣ Net好，但是进去卡在更新或者检查数据100%？</h2>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/b4087441-ce8f-4f2c-8636-d0a0ca948d26"><img width="721" height="493" alt="Image" src="https://github.com/user-attachments/assets/b4087441-ce8f-4f2c-8636-d0a0ca948d26" style="max-width: 100%; height: auto; max-height: 493px;; aspect-ratio: 721 / 493; background-color: var(--bgColor-muted); border-radius: 6px" class="js-gh-image-fallback"></a></p>
+<p>如上图，这是由于狗号所在机厅没有基准机导致的，问题不大。</p>
+<p><strong>解决办法</strong>：进入游戏的时候，按大键盘上的服务键（多为数字）进入测试菜单，然后选择游戏设置。</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/71b67687-2927-4a62-a5b6-599333e71612"><img width="343" height="329" alt="Image" src="https://github.com/user-attachments/assets/71b67687-2927-4a62-a5b6-599333e71612" style="max-width: 100%; height: auto; max-height: 329px;; aspect-ratio: 343 / 329; background-color: var(--bgColor-muted); border-radius: 6px" class="js-gh-image-fallback"></a></p>
+<p>进去之后，把店内招募设置关闭。</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/3051536b-f008-429d-8fa0-603daecea4b5"><img width="571" height="561" alt="Image" src="https://github.com/user-attachments/assets/3051536b-f008-429d-8fa0-603daecea4b5" style="max-width: 100%; height: auto; max-height: 561px;; aspect-ratio: 571 / 561; background-color: var(--bgColor-muted); border-radius: 6px" class="js-gh-image-fallback"></a></p>
+<hr>
+<p><a id="user-content-camera"></a></p>
+<h2>5️⃣ 摄像头如何配置（笔记本似乎不能正常调用）</h2>
+<p>在SDGB文件夹 <code class="notranslate">/package/Sinmai-Assist</code> 里有一个 <code class="notranslate">config.yml</code>。<br>
+<strong>这里以大多数懒人包最常用的MOD为例，当然aquamai也差不多</strong>。<br>
+（什么？你没有Sinmai-Assist？请看第17条）</p>
+<p>双击用VS CODE打开，然后往下滑你就可以看到配置参数。</p>
+<p><strong>注意</strong>：</p>
+<ol>
+<li>摄像头ID必须是纯数字，<code class="notranslate">D:\SDGB2026\Package\Sinmai-Assist\WebCameraList.txt</code> 查看你的ID</li>
+<li>扫码摄像头和玩家摄像头的ID不可以是一样的</li>
+<li>如果无法解决，尝试在config和Aquamai.toml中设置 <code class="notranslate">disableEncryption</code> 为 true，或者修改你的狗号（最好改成你所处地段机厅的狗号），再运行游戏尝试（下文有狗号修改教程）</li>
+</ol>
+<hr>
+<p><a id="user-content-mod"></a></p>
+<h2>6️⃣ 如何开启 MOD（作弊cheat面板）并且扫码登录？</h2>
+<p>同样是上一个的操作，然后下滑找到modsetting，把showpanel后面的false改为true。然后找到dummylogin，把他后面也改成true。还有autoplay fastplay什么的，也是这样子开，面板才会显示。</p>
+<hr>
+<p><a id="user-content-login"></a></p>
+<h2>7️⃣ 扫码登录，我没有摄像头怎么登录啊</h2>
+<p><strong>方案一（Token登录）</strong>：</p>
+<ol>
+<li>打开微信舞萌dx公众号</li>
+<li>获得玩家二维码</li>
+<li>在那个界面长按二维码并且扫描</li>
+<li>获得字符串</li>
+<li>复制获得的字符串到你已经打开并且在扫描二维码页面的舞萌</li>
+<li>看到悬浮窗Dummylogin那里，在第一个大框Token下面填写你复制的字符串，然后点击Token Login，就会发现登录了</li>
+<li>玩游戏</li>
+</ol>
+<p><strong>方案二（UserID登录）</strong>：<br>
+游戏玩一把之后，上传成绩，然后去你的userdataout文件夹（自己找找在哪里）获得userId。<br>
+<em>Ps：可以从一些QQ BOT或者tgbot里获得userid，但同时你的账号信息有概率泄漏</em>。<br>
+以后就可以用这个UserID直接在刚刚那个悬浮窗下面登录，但是前提是30min前刷新过二维码（不然会关你15分钟小黑屋）。</p>
+<hr>
+<p><a id="user-content-update"></a></p>
+<h2>8️⃣ 如何更新？（有压缩包的情况，若只有opt文件请跳转到另一篇文章opt解包教程）</h2>
+<p>解压1.55 X更新包压缩包，你会看见例如“A071”的文件夹（不是就改成这样的格式比如A0xx），打开看一下里面有没有套娃，如果没有，就把文件夹丢到 <code class="notranslate">SDGB2026\Package\Sinmai_Data\StreamingAssets</code>，打开游戏就可以发现更新了（积累更新包必须一起放入）。</p>
+<hr>
+<p><a id="user-content-autoplay"></a></p>
+<h2>9️⃣ 如何开启自动游玩 AUTOPLAY？如何解锁全部收藏品/歌曲/搭档？</h2>
+<p><strong>这里以大多数懒人包最常用的MOD为例，当然aquamai也差不多</strong>。</p>
+<p>在VScode中把cheat栏里autoplay调为true。启动游戏之后的左上角面板那里开AP、FC......最好打开disable mode update。</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/7b4860d6-6bc3-4e21-be2a-a48dab131254"><img src="https://github.com/user-attachments/assets/7b4860d6-6bc3-4e21-be2a-a48dab131254" alt="Image" style="max-width: 100%;"></a></p>
+<p>把这个地方的false，看自己想要啥，改成true就行。</p>
+<hr>
+<p><a id="user-content-odd"></a></p>
+<h2>🔟 odd.sys服务无法启用，如下</h2>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/aebf1508-617e-402f-ad31-39904db7c65b"><img src="https://github.com/user-attachments/assets/aebf1508-617e-402f-ad31-39904db7c65b" alt="挖槽！" style="max-width: 100%;"></a></p>
+<p>不要慌张，下载NO ODD.SYS SEGATOOLS解决。<br>
+下载：<a href="https://www.123912.com/s/2LjLVv-TUtwh" rel="nofollow">https://www.123912.com/s/2LjLVv-TUtwh</a><br>
+解压后，直接全选文件夹里的文件，复制到 <code class="notranslate">D:\SDGB2026\Package</code> 并全部替换。<br>
+随后，点击启动.bat后即可启动游戏。</p>
+<p>或者，你的Windows系统环境出现问题。请在电脑高级设置中查看是否存在错误修改。</p>
+<hr>
+<p><a id="user-content-dotupdate"></a></p>
+<h2>1️⃣1️⃣ 某些小数点版本更新</h2>
+<p>需要放置更新包，而且还要ICF文件（放置方法和第十条一样，替换源文件）。<br>
+注意：防止更新包后需要等华立更新，否则灰网。</p>
+<hr>
+<p><a id="user-content-melon"></a></p>
+<h2>1️⃣2️⃣ Failed to initialize Melon Loader......怎么办？</h2>
+<p>确保没有中文路径，并且游戏不是在中文文件夹里。</p>
+<hr>
+<p><a id="user-content-blackcamera"></a></p>
+<h2>1️⃣3️⃣ 摄像头黑屏无法扫码？</h2>
+<ol>
+<li>没有正确绑定摄像头ID，请绑定正确的ID。下面填入你的摄像头ID：
+<pre class="notranslate"><code class="notranslate">chimeCameraId: 0
+leftQrCameraId: 0
+rightQrCameraId: 0
+photoCameraId: 0
+</code></pre>
+</li>
+<li>把摄像头清晰度设置成640x480再启动游戏</li>
+<li>在Aquamai.toml中调整相关配置</li>
+<li>更改屏幕分辨率</li>
+<li>笔记本用户一般无法正常调用摄像头，可以尝试外接摄像头？</li>
+</ol>
+<hr>
+<p><a id="user-content-dog"></a></p>
+<h2>1️⃣4️⃣ 标题服务器怎么坏了，怎么传不上分了</h2>
+<p>因为你狗号坠机了，或者填写错误了，或者你用了上面的无odd包。</p>
+<p><strong>解决方法</strong>：打开Package里的segatools.ini，找到：</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/b1a8c562-0f5d-4ee0-9ca8-53589c0393ee"><img width="199" height="115" alt="Image" src="https://github.com/user-attachments/assets/b1a8c562-0f5d-4ee0-9ca8-53589c0393ee" style="max-width: 100%; height: auto; max-height: 115px;; aspect-ratio: 199 / 115; background-color: var(--bgColor-muted); border-radius: 6px" class="js-gh-image-fallback"></a></p>
+<p>看到ID了吗，那个就是你的狗号，你需要去找一个正确的狗号并且填上去，就可以解决这个问题（别看了狗号自己找汤小云要，我这个是假的，当然找人发你狗表也可以）。</p>
+<p>最后（VPN）请关闭一切网络代理，否则无法连接国内服务器。</p>
+<hr>
+<p><a id="user-content-fullscreen"></a></p>
+<h2>1️⃣5️⃣ 如何全屏</h2>
+<p>Alt+回车，然而触摸鼠标可能存在BUG。</p>
+<hr>
+<p><a id="user-content-modload"></a></p>
+<h2>1️⃣6️⃣ 如何加载Sinmai-Assist.dll等Mod？</h2>
+<p>确保你已经创建了package下的Mods文件夹，将.dll后缀的文件拖入Mods文件夹即可。</p>
+<hr>
+<p><a id="user-content-tools"></a></p>
+<h2>⭐ 推荐工具</h2>
+<p>#EX&gt;&gt;** <a href="https://github.com/clansty/MaiChartManager">https://github.com/clansty/MaiChartManager</a><br>
+很好的模组和铺面管理器，同时也是音乐播放器~</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/424e634d-8122-4ea4-8d37-a49aa314c034"><img src="https://github.com/user-attachments/assets/424e634d-8122-4ea4-8d37-a49aa314c034" alt="Image" style="max-width: 100%;"></a></p>
+<p><strong>吊图一大堆</strong></p>
+<hr>
+<p><em>bing引擎能搜到此文章（2026.6.20）</em></p>
+<p><em>大家可以在评论区交流技术之类的~</em></p>
+<hr>
+<blockquote>
+<p><em>本教程手搓后经过AI处理。</em></p>
+</blockquote>
+<p>另一篇教程 转载自<a href="%E8%BF%99%E7%AF%87%E6%96%87%E7%AB%A0">https://pavilions12.github.io/2026/06/13/%E5%A6%82%E4%BD%95%E9%85%8D%E7%BD%AE%E4%B8%8E%E6%9B%B4%E6%96%B0HDD/</a> # 如何配置与更新HDD</p>
+<h2>更新</h2>
+<p>这里指的更新是追加包版本的更新（如 <code class="notranslate">1.55.01 ==&gt; 1.55.01-A</code>，机台副屏上不会显示 fix 版本号）。</p>
+<p>当机台显示因需要更新而重启时，即可执行此步骤。也可以主动更新。</p>
+<p>打开 <code class="notranslate">Package\amfs\</code>，使用 <code class="notranslate">fsdecrypt</code> 解包目录内至所有 <code class="notranslate">.opt</code> 文件。</p>
+<p>对每一个解包后得到的文件夹：</p>
+<ul>
+<li>复制目录内的文件（夹）到 <code class="notranslate">Package\Sinmai_Data\StreamingAssets\A000\</code> 目录，覆盖相同文件名的文件。覆盖时注意先后顺序。</li>
+<li>删除所有的 <code class="notranslate">.opt</code> 文件和解包得到的文件夹，ICF 文件。</li>
+<li>将所有的 ICFB 文件重命名为 ICF 文件（即去掉字母 B）。</li>
+</ul>
+<p>如主动更新需要自行准备 <code class="notranslate">.opt</code> 文件和符合版本的 ICF 文件。</p>
+<h2>配置</h2>
+<p>本章将介绍常见的配置文件如何配置。</p>
+<h3>AMDeamon</h3>
+<h4><code class="notranslate">config_client.json</code></h4>
+<p><code class="notranslate">inject.exe</code> 的配置文件。文件的配置格式为 <code class="notranslate">json.dict</code>。</p>
+<p>机台类型为非服务器时生效。</p>
+<div class="highlight highlight-source-json"><pre class="notranslate">{
+    <span class="pl-ii">/*</span>
+    <span class="pl-ii">&gt; unverified</span>
+    <span class="pl-ii">机台主动下载追加更新包 `.opt`。</span>
+    <span class="pl-ii">*/</span>
+    <span class="pl-ent">"net_delivery"</span> :
+    {
+        <span class="pl-ent">"enable"</span> : <span class="pl-c1">true</span>
+    }
+}</pre></div>
+<h4><code class="notranslate">config_common.json</code></h4>
+<p><code class="notranslate">inject.exe</code> 的配置文件。</p>
+<div class="highlight highlight-source-json"><pre class="notranslate">{
+    <span class="pl-ent">"usb_io"</span> :
+    {
+        <span class="pl-ent">"enable"</span> : <span class="pl-c1">true</span>,
+        <span class="pl-ent">"share_coin_slot"</span> : <span class="pl-c1">true</span>,
+        <span class="pl-ent">"node"</span> :
+        [
+            {
+                <span class="pl-ent">"id"</span> : <span class="pl-c1">0</span>,
+                <span class="pl-ent">"required_function"</span> :
+                {
+                    <span class="pl-ii">// 投币</span>
+                    <span class="pl-ent">"coin_input"</span> :
+                    {
+                        <span class="pl-ent">"enable"</span> : <span class="pl-c1">true</span>,
+                        <span class="pl-ent">"slot"</span> : <span class="pl-c1">1</span>
+                    }
+                }
+            }
+        ]
+    },
+    <span class="pl-ent">"credit"</span> :
+    {
+        <span class="pl-ent">"enable"</span> : <span class="pl-c1">true</span>,
+        <span class="pl-ii">// 最大点数</span>
+        <span class="pl-ent">"max_credit"</span> : <span class="pl-c1">99</span>,
+        <span class="pl-ent">"config"</span> :
+        {
+            <span class="pl-ent">"coin_chute_type_common"</span> : <span class="pl-c1">true</span>,
+            <span class="pl-ent">"service_type_common"</span> : <span class="pl-c1">true</span>,
+            <span class="pl-ii">// 免费游玩</span>
+            <span class="pl-ent">"freeplay"</span> : <span class="pl-c1">false</span>,
+            <span class="pl-ent">"coin_chute_multiplier"</span> : [ <span class="pl-c1">1</span>, <span class="pl-c1">1</span> ],
+            <span class="pl-ii">// 每点数需投币数</span>
+            <span class="pl-ent">"coin_to_credit"</span> : <span class="pl-c1">1</span>,
+            <span class="pl-ent">"bonus_adder"</span> : <span class="pl-c1">0</span>,
+            <span class="pl-ent">"game_cost"</span> : [ <span class="pl-c1">1</span> ]
+        }
+    },
+}</pre></div>
+<h4><code class="notranslate">config_server.json</code></h4>
+<p>与 <code class="notranslate">config_client.json</code> 区别在于机台类型为服务器时生效。</p>
+<h4><code class="notranslate">segatools.ini</code></h4>
+<p>文件的配置格式为 <code class="notranslate">ini</code>。</p>
+<div class="highlight highlight-source-ini"><pre class="notranslate"><span class="pl-en">[io4]</span>
+<span class="pl-c"><span class="pl-c">;</span> 配置按键输入值</span>
+<span class="pl-k">enable</span>=1
+<span class="pl-c"><span class="pl-c">;</span> 测试键 0x37为数字键7</span>
+<span class="pl-k">test</span>=0x37
+<span class="pl-c"><span class="pl-c">;</span> 服务键</span>
+<span class="pl-k">service</span>=0x38
+<span class="pl-c"><span class="pl-c">;</span> 投币键</span>
+<span class="pl-k">coin</span>=0x39</pre></div>
+<h3>Package</h3>
+<h4><code class="notranslate">mai2.ini</code></h4>
+<div class="highlight highlight-source-ini"><pre class="notranslate"><span class="pl-c"><span class="pl-c">;</span> hook输入输出</span>
+<span class="pl-en">[AM]</span>
+<span class="pl-k">Target</span> = 0
+<span class="pl-c"><span class="pl-c">;</span> 输出LED</span>
+<span class="pl-k">DummyLED</span> = 1
+<span class="pl-k">DummyChime</span> = 1
+<span class="pl-c"><span class="pl-c">;</span> 映射鼠标点击/长按操作为屏幕触摸</span>
+<span class="pl-k">DummyTouchPanel</span> = 1
+<span class="pl-k">IgnoreError</span> = 1
+<span class="pl-c"><span class="pl-c">;</span> 输入登录二维码相机信号</span>
+<span class="pl-k">DummyCodeCamera</span>=1
+<span class="pl-c"><span class="pl-c">;</span> 输入玩家照片相机信号</span>
+<span class="pl-k">DummyPhotoCamera</span>=1
+
+<span class="pl-c"><span class="pl-c">;</span> 配置音频输出</span>
+<span class="pl-en">[Sound]</span>
+<span class="pl-c"><span class="pl-c">;</span> 禁用8声道</span>
+<span class="pl-k">Sound8Ch</span>=0</pre></div>
+<h4><code class="notranslate">AquaMai.toml</code></h4>
+<p><code class="notranslate">Mods\AquaMai.dll</code> 的配置文件。文件的配置格式为 <code class="notranslate">toml</code>。</p>
+<p>此文件默认带有完整注释，此外可使用 <code class="notranslate">MuNET-OSS/MaiChartManager</code> 配置，此处不赘述。</p>
+<h4><code class="notranslate">Sinmai-Assist\Config.yml</code></h4>
+<p><code class="notranslate">Mods\Sinmai-Assist.dll</code> 的配置文件。文件的配置格式为 <code class="notranslate">yaml</code>。</p>
+<div class="highlight highlight-source-yaml"><pre class="notranslate"><span class="pl-ent">common</span>:
+  <span class="pl-c"><span class="pl-c">#</span> Unity日志（路径在Sinmai-Assist）</span>
+  <span class="pl-ent">unityLogger</span>:
+    <span class="pl-ent">enable</span>: <span class="pl-c1">true</span>
+    <span class="pl-c"><span class="pl-c">#</span> 打印到控制台</span>
+    <span class="pl-ent">printToConsole</span>: <span class="pl-c1">true</span>
+  <span class="pl-c"><span class="pl-c">#</span> 倒计时剩余时间无限</span>
+  <span class="pl-ent">infinityTimer</span>: <span class="pl-c1">false</span>
+  <span class="pl-c"><span class="pl-c">#</span> 倒计时剩余时间无限（传统实现方法）</span>
+  <span class="pl-ent">infinityTimerLegacy</span>: <span class="pl-c1">false</span>
+  <span class="pl-c"><span class="pl-c">#</span> 显示FPS</span>
+  <span class="pl-ent">showFPS</span>: <span class="pl-c1">true</span>
+  <span class="pl-c"><span class="pl-c">#</span> 快速重开</span>
+  <span class="pl-ent">forceQuickRetry</span>: <span class="pl-c1">false</span>
+  <span class="pl-c"><span class="pl-c">#</span> 触摸映射到按键</span>
+  <span class="pl-ent">forwardATouchRegionToButton</span>: <span class="pl-c1">false</span>
+  <span class="pl-c"><span class="pl-c">#</span> 跳过SDEZ的警告屏</span>
+  <span class="pl-ent">skipWarningScreen</span>: <span class="pl-c1">false</span>
+  <span class="pl-c"><span class="pl-c">#</span> 锁定点数</span>
+  <span class="pl-ent">blockCoin</span>: <span class="pl-c1">false</span>
+  <span class="pl-c"><span class="pl-c">#</span> 单人模式</span>
+  <span class="pl-ent">singlePlayer</span>:
+    <span class="pl-ent">enable</span>: <span class="pl-c1">false</span>
+    <span class="pl-c"><span class="pl-c">#</span> 副屏（此项生效与否不受单人模式生效影响）</span>
+    <span class="pl-ent">hideSubMonitor</span>: <span class="pl-c1">false</span>
+  <span class="pl-c"><span class="pl-c">#</span> 网络发包日志（日志路径在Sinmai-Assist\NetworkLogs）</span>
+  <span class="pl-ent">networkLogger</span>:
+    <span class="pl-ent">enable</span>: <span class="pl-c1">true</span>
+    <span class="pl-ent">printToConsole</span>: <span class="pl-c1">true</span>
+  <span class="pl-c"><span class="pl-c">#</span> 二维码字符串登录</span>
+  <span class="pl-ent">dummyLogin</span>:
+    <span class="pl-ent">enable</span>: <span class="pl-c1">false</span>
+    <span class="pl-c"><span class="pl-c">#</span> 默认UserId</span>
+    <span class="pl-ent">defaultUserId</span>: <span class="pl-c1">0</span>
+  <span class="pl-c"><span class="pl-c">#</span> 自定义摄像头（一般四个设置Id相同）</span>
+  <span class="pl-ent">customCameraId</span>:
+    <span class="pl-ent">enable</span>: <span class="pl-c1">false</span>
+    <span class="pl-ent">chimeCameraId</span>: <span class="pl-c1">0</span>
+    <span class="pl-ent">leftQrCameraId</span>: <span class="pl-c1">0</span>
+    <span class="pl-ent">rightQrCameraId</span>: <span class="pl-c1">0</span>
+    <span class="pl-ent">photoCameraId</span>: <span class="pl-c1">0</span>
+<span class="pl-c"><span class="pl-c">#</span> 作弊功能</span>
+<span class="pl-ent">cheat</span>:
+  <span class="pl-c"><span class="pl-c">#</span> 自动打谱</span>
+  <span class="pl-ent">autoPlay</span>: <span class="pl-c1">true</span>
+  <span class="pl-c"><span class="pl-c">#</span> 立即打完当前铺面</span>
+  <span class="pl-ent">fastSkip</span>: <span class="pl-c1">true</span>
+  <span class="pl-c"><span class="pl-c">#</span> 铺面进度控制</span>
+  <span class="pl-ent">chartController</span>: <span class="pl-c1">true</span>
+<span class="pl-c"><span class="pl-c">#</span>修复</span>
+<span class="pl-ent">fix</span>:
+  <span class="pl-c"><span class="pl-c">#</span> 禁止自动更新.opt追加包导致的重启</span>
+  <span class="pl-ent">disableReboot</span>: <span class="pl-c1">true</span>
+  <span class="pl-c"><span class="pl-c">#</span> 强制机台类型为服务器</span>
+  <span class="pl-ent">forceAsServer</span>: <span class="pl-c1">false</span>
+  <span class="pl-c"><span class="pl-c">#</span> 重写延迟</span>
+  <span class="pl-ent">rewriteNoteJudgeTiming</span>:
+    <span class="pl-ent">enable</span>: <span class="pl-c1">false</span>
+    <span class="pl-c"><span class="pl-c">#</span> A判</span>
+    <span class="pl-ent">adjustTiming</span>: <span class="pl-c1">0</span>
+    <span class="pl-c"><span class="pl-c">#</span> B判</span>
+    <span class="pl-ent">judgeTiming</span>: <span class="pl-c1">0</span>
+<span class="pl-c"><span class="pl-c">#</span> 模组设定</span>
+<span class="pl-ent">modSetting</span>:
+  <span class="pl-c"><span class="pl-c">#</span> 展示面板</span>
+  <span class="pl-ent">showPanel</span>: <span class="pl-c1">true</span></pre></div>
+<h4><code class="notranslate">Sinmai-Assist\KeyBindConfig.yml</code></h4>
+<p><code class="notranslate">Mods\Sinmai-Assist.dll</code> 的按键配置文件。</p>
+<p>数字区的前缀为 <code class="notranslate">Alpha</code>，即 <code class="notranslate">Alpha1 ~ Alpha0</code>。小键盘区的前缀为 <code class="notranslate">Keypad</code>。</p>
+<h3>启动脚本</h3>
+<div class="highlight highlight-source-batchfile"><pre class="notranslate"># /min参数去除后可在控制台窗口查看日志
+<span class="pl-k">start</span> /min inject -d -k mai2hook.dll amdaemon.exe -f -c config_common.json config_server.json config_client.json
+
+# 添加参数-screen-fullscreen 1使Sinmai窗口全屏，-screen-width 1920和-screen-height 1080使窗口分辨率为1920*1080
+Sinmai.exe -screen-fullscreen <span class="pl-c1">1</span> -silent-crashes</pre></div>
+<h3>窗口分辨率</h3>
+<p>MelonLoader 加载时分辨率由 <code class="notranslate">Sinmai.exe</code> 的启动参数接管，<code class="notranslate">AquaMai.dll</code> 加载成功后分辨率由 <code class="notranslate">AquaMai.toml</code> 中的设置接管。</p>
+<h3>二维码摄像头</h3>
+<p><code class="notranslate">Sinmai-Assist</code> 内置的 <code class="notranslate">dummyLogin</code> 功能会 hook 特定函数导致 <code class="notranslate">Sinmai-Assist</code> 和 <code class="notranslate">Aquamai</code> 的 <code class="notranslate">customCameraId</code> 功能均失效。</p>
+<p>前者失效表现为检测摄像头时无调用直接失败。后者失效表现为检测摄像头时调用两次后失败。</p>
+<blockquote>
+<p>注：原文未提供可点击 URL；其中的文件名、路径和项目名已按 Markdown 行内代码格式标注。</p>
+</blockquote></div>
+<div style="font-size:small;margin-top:8px;float:right;">所有内容请在允许下转载和截图录屏,评论区需要点击sign up登录github账号解锁</div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://ymgjdsh.github.io/ymgblog/">没钱所以挂载于Github的神秘没什么用而且还浪费时间的站</a></div>
+<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">萌N备20023628号</a> • </span>
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("06/11/2022"!=""){
+    var startSite=new Date("06/11/2022");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z', 'copy': 'M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z', 'check': 'M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'};
+var utterancesLoad=0;
+
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+
+cmButton=document.getElementById("cmButton");
+    span=document.createElement("span");
+    span.setAttribute("class","Counter");
+    span.innerHTML="91";
+    cmButton.appendChild(span);
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","Ymgjdsh/ymgblog");
+    script.setAttribute("issue-term","title");
+    
+    script.setAttribute("theme","github-dark");
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const createClipboardHTML = (codeContent, additionalClasses = '') => `
+        <pre class="notranslate"><code class="notranslate">${codeContent}</code></pre>
+        <div class="clipboard-container position-absolute right-0 top-0 ${additionalClasses}">
+            <clipboard-copy class="ClipboardButton btn m-2 p-0" role="button" style="display: inherit;">
+                <svg height="16" width="16" class="octicon octicon-copy m-2"><path d="${IconList["copy"]}"></path></svg>
+                <svg height="16" width="16" class="octicon octicon-check color-fg-success m-2 d-none"><path d="${IconList["check"]}"></path></svg>
+            </clipboard-copy>
+            <div class="copy-feedback">Copied!</div>
+        </div>
+    `;
+
+    const handleCodeElements = (selector = '') => {
+        document.querySelectorAll(selector).forEach(codeElement => {
+            const codeContent = codeElement.innerHTML;
+            const newStructure = document.createElement('div');
+            newStructure.className = 'snippet-clipboard-content position-relative overflow-auto';
+            newStructure.innerHTML = createClipboardHTML(codeContent);
+
+            const parentElement = codeElement.parentElement;
+            if (selector.includes('highlight')) {
+                parentElement.insertBefore(newStructure, codeElement.nextSibling);
+                parentElement.removeChild(codeElement);
+            } else {
+                parentElement.parentElement.replaceChild(newStructure, parentElement);
+            }
+        });
+    };
+
+    handleCodeElements('pre.notranslate > code.notranslate');
+    handleCodeElements('div.highlight > pre.notranslate');
+
+    let currentFeedback = null;
+    document.querySelectorAll('clipboard-copy').forEach(copyButton => {
+        copyButton.addEventListener('click', () => {
+            const codeContent = copyButton.closest('.snippet-clipboard-content').innerText;
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = codeContent;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+
+            const copyIcon = copyButton.querySelector('.octicon-copy');
+            const checkIcon = copyButton.querySelector('.octicon-check');
+            const copyFeedback = copyButton.nextElementSibling;
+
+            if (currentFeedback && currentFeedback !== copyFeedback) {currentFeedback.style.display = 'none';}
+            currentFeedback = copyFeedback;
+
+            copyIcon.classList.add('d-none');
+            checkIcon.classList.remove('d-none');
+            copyFeedback.style.display = 'block';
+            copyButton.style.borderColor = 'var(--color-success-fg)';
+
+            setTimeout(() => {
+                copyIcon.classList.remove('d-none');
+                checkIcon.classList.add('d-none');
+                copyFeedback.style.display = 'none';
+                copyButton.style.borderColor = '';
+            }, 2000);
+        });
+    });
+});
+
+</script>
+<script src='https://blog.154451.xyz/assets/cat_backtotop.js'></script><script src='https://blog.154451.xyz/assets/lazyload.js'></script><script src='https://blog.154451.xyz/assets/viewimg.js'></script><script src='https://blog.154451.xyz/assets/subtitle_id.js'></script><script src='https://blog.meekdai.com/Gmeek/plugins/GmeekTOC.js'></script>
+
+</html>
