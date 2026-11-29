@@ -236,3 +236,246 @@ _大家可以在评论区交流技术之类的~_
 ---
 
 > *本教程手搓后经过AI处理。*
+
+
+另一篇教程 转载自[https://pavilions12.github.io/2026/06/13/%E5%A6%82%E4%BD%95%E9%85%8D%E7%BD%AE%E4%B8%8E%E6%9B%B4%E6%96%B0HDD/](这篇文章) # 如何配置与更新HDD
+
+## 更新
+
+这里指的更新是追加包版本的更新（如 `1.55.01 ==> 1.55.01-A`，机台副屏上不会显示 fix 版本号）。
+
+当机台显示因需要更新而重启时，即可执行此步骤。也可以主动更新。
+
+打开 `Package\amfs\`，使用 `fsdecrypt` 解包目录内至所有 `.opt` 文件。
+
+对每一个解包后得到的文件夹：
+
+- 复制目录内的文件（夹）到 `Package\Sinmai_Data\StreamingAssets\A000\` 目录，覆盖相同文件名的文件。覆盖时注意先后顺序。
+- 删除所有的 `.opt` 文件和解包得到的文件夹，ICF 文件。
+- 将所有的 ICFB 文件重命名为 ICF 文件（即去掉字母 B）。
+
+如主动更新需要自行准备 `.opt` 文件和符合版本的 ICF 文件。
+
+## 配置
+
+本章将介绍常见的配置文件如何配置。
+
+### AMDeamon
+
+#### `config_client.json`
+
+`inject.exe` 的配置文件。文件的配置格式为 `json.dict`。
+
+机台类型为非服务器时生效。
+
+```json
+{
+    /*
+    > unverified
+    机台主动下载追加更新包 `.opt`。
+    */
+    "net_delivery" :
+    {
+        "enable" : true
+    }
+}
+```
+
+#### `config_common.json`
+
+`inject.exe` 的配置文件。
+
+```json
+{
+    "usb_io" :
+    {
+        "enable" : true,
+        "share_coin_slot" : true,
+        "node" :
+        [
+            {
+                "id" : 0,
+                "required_function" :
+                {
+                    // 投币
+                    "coin_input" :
+                    {
+                        "enable" : true,
+                        "slot" : 1
+                    }
+                }
+            }
+        ]
+    },
+    "credit" :
+    {
+        "enable" : true,
+        // 最大点数
+        "max_credit" : 99,
+        "config" :
+        {
+            "coin_chute_type_common" : true,
+            "service_type_common" : true,
+            // 免费游玩
+            "freeplay" : false,
+            "coin_chute_multiplier" : [ 1, 1 ],
+            // 每点数需投币数
+            "coin_to_credit" : 1,
+            "bonus_adder" : 0,
+            "game_cost" : [ 1 ]
+        }
+    },
+}
+```
+
+#### `config_server.json`
+
+与 `config_client.json` 区别在于机台类型为服务器时生效。
+
+#### `segatools.ini`
+
+文件的配置格式为 `ini`。
+
+```ini
+[io4]
+; 配置按键输入值
+enable=1
+; 测试键 0x37为数字键7
+test=0x37
+; 服务键
+service=0x38
+; 投币键
+coin=0x39
+```
+
+### Package
+
+#### `mai2.ini`
+
+```ini
+; hook输入输出
+[AM]
+Target = 0
+; 输出LED
+DummyLED = 1
+DummyChime = 1
+; 映射鼠标点击/长按操作为屏幕触摸
+DummyTouchPanel = 1
+IgnoreError = 1
+; 输入登录二维码相机信号
+DummyCodeCamera=1
+; 输入玩家照片相机信号
+DummyPhotoCamera=1
+
+; 配置音频输出
+[Sound]
+; 禁用8声道
+Sound8Ch=0
+```
+
+#### `AquaMai.toml`
+
+`Mods\AquaMai.dll` 的配置文件。文件的配置格式为 `toml`。
+
+此文件默认带有完整注释，此外可使用 `MuNET-OSS/MaiChartManager` 配置，此处不赘述。
+
+#### `Sinmai-Assist\Config.yml`
+
+`Mods\Sinmai-Assist.dll` 的配置文件。文件的配置格式为 `yaml`。
+
+```yaml
+common:
+  # Unity日志（路径在Sinmai-Assist）
+  unityLogger:
+    enable: true
+    # 打印到控制台
+    printToConsole: true
+  # 倒计时剩余时间无限
+  infinityTimer: false
+  # 倒计时剩余时间无限（传统实现方法）
+  infinityTimerLegacy: false
+  # 显示FPS
+  showFPS: true
+  # 快速重开
+  forceQuickRetry: false
+  # 触摸映射到按键
+  forwardATouchRegionToButton: false
+  # 跳过SDEZ的警告屏
+  skipWarningScreen: false
+  # 锁定点数
+  blockCoin: false
+  # 单人模式
+  singlePlayer:
+    enable: false
+    # 副屏（此项生效与否不受单人模式生效影响）
+    hideSubMonitor: false
+  # 网络发包日志（日志路径在Sinmai-Assist\NetworkLogs）
+  networkLogger:
+    enable: true
+    printToConsole: true
+  # 二维码字符串登录
+  dummyLogin:
+    enable: false
+    # 默认UserId
+    defaultUserId: 0
+  # 自定义摄像头（一般四个设置Id相同）
+  customCameraId:
+    enable: false
+    chimeCameraId: 0
+    leftQrCameraId: 0
+    rightQrCameraId: 0
+    photoCameraId: 0
+# 作弊功能
+cheat:
+  # 自动打谱
+  autoPlay: true
+  # 立即打完当前铺面
+  fastSkip: true
+  # 铺面进度控制
+  chartController: true
+#修复
+fix:
+  # 禁止自动更新.opt追加包导致的重启
+  disableReboot: true
+  # 强制机台类型为服务器
+  forceAsServer: false
+  # 重写延迟
+  rewriteNoteJudgeTiming:
+    enable: false
+    # A判
+    adjustTiming: 0
+    # B判
+    judgeTiming: 0
+# 模组设定
+modSetting:
+  # 展示面板
+  showPanel: true
+```
+
+#### `Sinmai-Assist\KeyBindConfig.yml`
+
+`Mods\Sinmai-Assist.dll` 的按键配置文件。
+
+数字区的前缀为 `Alpha`，即 `Alpha1 ~ Alpha0`。小键盘区的前缀为 `Keypad`。
+
+### 启动脚本
+
+```bat
+# /min参数去除后可在控制台窗口查看日志
+start /min inject -d -k mai2hook.dll amdaemon.exe -f -c config_common.json config_server.json config_client.json
+
+# 添加参数-screen-fullscreen 1使Sinmai窗口全屏，-screen-width 1920和-screen-height 1080使窗口分辨率为1920*1080
+Sinmai.exe -screen-fullscreen 1 -silent-crashes
+```
+
+### 窗口分辨率
+
+MelonLoader 加载时分辨率由 `Sinmai.exe` 的启动参数接管，`AquaMai.dll` 加载成功后分辨率由 `AquaMai.toml` 中的设置接管。
+
+### 二维码摄像头
+
+`Sinmai-Assist` 内置的 `dummyLogin` 功能会 hook 特定函数导致 `Sinmai-Assist` 和 `Aquamai` 的 `customCameraId` 功能均失效。
+
+前者失效表现为检测摄像头时无调用直接失败。后者失效表现为检测摄像头时调用两次后失败。
+
+> 注：原文未提供可点击 URL；其中的文件名、路径和项目名已按 Markdown 行内代码格式标注。

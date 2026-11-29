@@ -20,7 +20,7 @@
 <meta property="og:url" content="https://ymgjdsh.github.io/ymgblog//post/wu-meng-SDGB1.55%20I%20-shi-yong-jiao-cheng-%EF%BC%88-po-zhen.html">
 <meta property="og:image" content="https://cdn.jsdelivr.net/gh/Meekdai/meekdai.github.io/logo64.jpg">
 <title>舞萌SDGB1.55 I 食用教程（迫真</title>
-
+<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
 
 
 </head>
@@ -243,6 +243,197 @@ photoCameraId: 0
 <hr>
 <blockquote>
 <p><em>本教程手搓后经过AI处理。</em></p>
+</blockquote>
+<p>另一篇教程 转载自<a href="%E8%BF%99%E7%AF%87%E6%96%87%E7%AB%A0">https://pavilions12.github.io/2026/06/13/%E5%A6%82%E4%BD%95%E9%85%8D%E7%BD%AE%E4%B8%8E%E6%9B%B4%E6%96%B0HDD/</a> # 如何配置与更新HDD</p>
+<h2>更新</h2>
+<p>这里指的更新是追加包版本的更新（如 <code class="notranslate">1.55.01 ==&gt; 1.55.01-A</code>，机台副屏上不会显示 fix 版本号）。</p>
+<p>当机台显示因需要更新而重启时，即可执行此步骤。也可以主动更新。</p>
+<p>打开 <code class="notranslate">Package\amfs\</code>，使用 <code class="notranslate">fsdecrypt</code> 解包目录内至所有 <code class="notranslate">.opt</code> 文件。</p>
+<p>对每一个解包后得到的文件夹：</p>
+<ul>
+<li>复制目录内的文件（夹）到 <code class="notranslate">Package\Sinmai_Data\StreamingAssets\A000\</code> 目录，覆盖相同文件名的文件。覆盖时注意先后顺序。</li>
+<li>删除所有的 <code class="notranslate">.opt</code> 文件和解包得到的文件夹，ICF 文件。</li>
+<li>将所有的 ICFB 文件重命名为 ICF 文件（即去掉字母 B）。</li>
+</ul>
+<p>如主动更新需要自行准备 <code class="notranslate">.opt</code> 文件和符合版本的 ICF 文件。</p>
+<h2>配置</h2>
+<p>本章将介绍常见的配置文件如何配置。</p>
+<h3>AMDeamon</h3>
+<h4><code class="notranslate">config_client.json</code></h4>
+<p><code class="notranslate">inject.exe</code> 的配置文件。文件的配置格式为 <code class="notranslate">json.dict</code>。</p>
+<p>机台类型为非服务器时生效。</p>
+<div class="highlight highlight-source-json"><pre class="notranslate">{
+    <span class="pl-ii">/*</span>
+    <span class="pl-ii">&gt; unverified</span>
+    <span class="pl-ii">机台主动下载追加更新包 `.opt`。</span>
+    <span class="pl-ii">*/</span>
+    <span class="pl-ent">"net_delivery"</span> :
+    {
+        <span class="pl-ent">"enable"</span> : <span class="pl-c1">true</span>
+    }
+}</pre></div>
+<h4><code class="notranslate">config_common.json</code></h4>
+<p><code class="notranslate">inject.exe</code> 的配置文件。</p>
+<div class="highlight highlight-source-json"><pre class="notranslate">{
+    <span class="pl-ent">"usb_io"</span> :
+    {
+        <span class="pl-ent">"enable"</span> : <span class="pl-c1">true</span>,
+        <span class="pl-ent">"share_coin_slot"</span> : <span class="pl-c1">true</span>,
+        <span class="pl-ent">"node"</span> :
+        [
+            {
+                <span class="pl-ent">"id"</span> : <span class="pl-c1">0</span>,
+                <span class="pl-ent">"required_function"</span> :
+                {
+                    <span class="pl-ii">// 投币</span>
+                    <span class="pl-ent">"coin_input"</span> :
+                    {
+                        <span class="pl-ent">"enable"</span> : <span class="pl-c1">true</span>,
+                        <span class="pl-ent">"slot"</span> : <span class="pl-c1">1</span>
+                    }
+                }
+            }
+        ]
+    },
+    <span class="pl-ent">"credit"</span> :
+    {
+        <span class="pl-ent">"enable"</span> : <span class="pl-c1">true</span>,
+        <span class="pl-ii">// 最大点数</span>
+        <span class="pl-ent">"max_credit"</span> : <span class="pl-c1">99</span>,
+        <span class="pl-ent">"config"</span> :
+        {
+            <span class="pl-ent">"coin_chute_type_common"</span> : <span class="pl-c1">true</span>,
+            <span class="pl-ent">"service_type_common"</span> : <span class="pl-c1">true</span>,
+            <span class="pl-ii">// 免费游玩</span>
+            <span class="pl-ent">"freeplay"</span> : <span class="pl-c1">false</span>,
+            <span class="pl-ent">"coin_chute_multiplier"</span> : [ <span class="pl-c1">1</span>, <span class="pl-c1">1</span> ],
+            <span class="pl-ii">// 每点数需投币数</span>
+            <span class="pl-ent">"coin_to_credit"</span> : <span class="pl-c1">1</span>,
+            <span class="pl-ent">"bonus_adder"</span> : <span class="pl-c1">0</span>,
+            <span class="pl-ent">"game_cost"</span> : [ <span class="pl-c1">1</span> ]
+        }
+    },
+}</pre></div>
+<h4><code class="notranslate">config_server.json</code></h4>
+<p>与 <code class="notranslate">config_client.json</code> 区别在于机台类型为服务器时生效。</p>
+<h4><code class="notranslate">segatools.ini</code></h4>
+<p>文件的配置格式为 <code class="notranslate">ini</code>。</p>
+<div class="highlight highlight-source-ini"><pre class="notranslate"><span class="pl-en">[io4]</span>
+<span class="pl-c"><span class="pl-c">;</span> 配置按键输入值</span>
+<span class="pl-k">enable</span>=1
+<span class="pl-c"><span class="pl-c">;</span> 测试键 0x37为数字键7</span>
+<span class="pl-k">test</span>=0x37
+<span class="pl-c"><span class="pl-c">;</span> 服务键</span>
+<span class="pl-k">service</span>=0x38
+<span class="pl-c"><span class="pl-c">;</span> 投币键</span>
+<span class="pl-k">coin</span>=0x39</pre></div>
+<h3>Package</h3>
+<h4><code class="notranslate">mai2.ini</code></h4>
+<div class="highlight highlight-source-ini"><pre class="notranslate"><span class="pl-c"><span class="pl-c">;</span> hook输入输出</span>
+<span class="pl-en">[AM]</span>
+<span class="pl-k">Target</span> = 0
+<span class="pl-c"><span class="pl-c">;</span> 输出LED</span>
+<span class="pl-k">DummyLED</span> = 1
+<span class="pl-k">DummyChime</span> = 1
+<span class="pl-c"><span class="pl-c">;</span> 映射鼠标点击/长按操作为屏幕触摸</span>
+<span class="pl-k">DummyTouchPanel</span> = 1
+<span class="pl-k">IgnoreError</span> = 1
+<span class="pl-c"><span class="pl-c">;</span> 输入登录二维码相机信号</span>
+<span class="pl-k">DummyCodeCamera</span>=1
+<span class="pl-c"><span class="pl-c">;</span> 输入玩家照片相机信号</span>
+<span class="pl-k">DummyPhotoCamera</span>=1
+
+<span class="pl-c"><span class="pl-c">;</span> 配置音频输出</span>
+<span class="pl-en">[Sound]</span>
+<span class="pl-c"><span class="pl-c">;</span> 禁用8声道</span>
+<span class="pl-k">Sound8Ch</span>=0</pre></div>
+<h4><code class="notranslate">AquaMai.toml</code></h4>
+<p><code class="notranslate">Mods\AquaMai.dll</code> 的配置文件。文件的配置格式为 <code class="notranslate">toml</code>。</p>
+<p>此文件默认带有完整注释，此外可使用 <code class="notranslate">MuNET-OSS/MaiChartManager</code> 配置，此处不赘述。</p>
+<h4><code class="notranslate">Sinmai-Assist\Config.yml</code></h4>
+<p><code class="notranslate">Mods\Sinmai-Assist.dll</code> 的配置文件。文件的配置格式为 <code class="notranslate">yaml</code>。</p>
+<div class="highlight highlight-source-yaml"><pre class="notranslate"><span class="pl-ent">common</span>:
+  <span class="pl-c"><span class="pl-c">#</span> Unity日志（路径在Sinmai-Assist）</span>
+  <span class="pl-ent">unityLogger</span>:
+    <span class="pl-ent">enable</span>: <span class="pl-c1">true</span>
+    <span class="pl-c"><span class="pl-c">#</span> 打印到控制台</span>
+    <span class="pl-ent">printToConsole</span>: <span class="pl-c1">true</span>
+  <span class="pl-c"><span class="pl-c">#</span> 倒计时剩余时间无限</span>
+  <span class="pl-ent">infinityTimer</span>: <span class="pl-c1">false</span>
+  <span class="pl-c"><span class="pl-c">#</span> 倒计时剩余时间无限（传统实现方法）</span>
+  <span class="pl-ent">infinityTimerLegacy</span>: <span class="pl-c1">false</span>
+  <span class="pl-c"><span class="pl-c">#</span> 显示FPS</span>
+  <span class="pl-ent">showFPS</span>: <span class="pl-c1">true</span>
+  <span class="pl-c"><span class="pl-c">#</span> 快速重开</span>
+  <span class="pl-ent">forceQuickRetry</span>: <span class="pl-c1">false</span>
+  <span class="pl-c"><span class="pl-c">#</span> 触摸映射到按键</span>
+  <span class="pl-ent">forwardATouchRegionToButton</span>: <span class="pl-c1">false</span>
+  <span class="pl-c"><span class="pl-c">#</span> 跳过SDEZ的警告屏</span>
+  <span class="pl-ent">skipWarningScreen</span>: <span class="pl-c1">false</span>
+  <span class="pl-c"><span class="pl-c">#</span> 锁定点数</span>
+  <span class="pl-ent">blockCoin</span>: <span class="pl-c1">false</span>
+  <span class="pl-c"><span class="pl-c">#</span> 单人模式</span>
+  <span class="pl-ent">singlePlayer</span>:
+    <span class="pl-ent">enable</span>: <span class="pl-c1">false</span>
+    <span class="pl-c"><span class="pl-c">#</span> 副屏（此项生效与否不受单人模式生效影响）</span>
+    <span class="pl-ent">hideSubMonitor</span>: <span class="pl-c1">false</span>
+  <span class="pl-c"><span class="pl-c">#</span> 网络发包日志（日志路径在Sinmai-Assist\NetworkLogs）</span>
+  <span class="pl-ent">networkLogger</span>:
+    <span class="pl-ent">enable</span>: <span class="pl-c1">true</span>
+    <span class="pl-ent">printToConsole</span>: <span class="pl-c1">true</span>
+  <span class="pl-c"><span class="pl-c">#</span> 二维码字符串登录</span>
+  <span class="pl-ent">dummyLogin</span>:
+    <span class="pl-ent">enable</span>: <span class="pl-c1">false</span>
+    <span class="pl-c"><span class="pl-c">#</span> 默认UserId</span>
+    <span class="pl-ent">defaultUserId</span>: <span class="pl-c1">0</span>
+  <span class="pl-c"><span class="pl-c">#</span> 自定义摄像头（一般四个设置Id相同）</span>
+  <span class="pl-ent">customCameraId</span>:
+    <span class="pl-ent">enable</span>: <span class="pl-c1">false</span>
+    <span class="pl-ent">chimeCameraId</span>: <span class="pl-c1">0</span>
+    <span class="pl-ent">leftQrCameraId</span>: <span class="pl-c1">0</span>
+    <span class="pl-ent">rightQrCameraId</span>: <span class="pl-c1">0</span>
+    <span class="pl-ent">photoCameraId</span>: <span class="pl-c1">0</span>
+<span class="pl-c"><span class="pl-c">#</span> 作弊功能</span>
+<span class="pl-ent">cheat</span>:
+  <span class="pl-c"><span class="pl-c">#</span> 自动打谱</span>
+  <span class="pl-ent">autoPlay</span>: <span class="pl-c1">true</span>
+  <span class="pl-c"><span class="pl-c">#</span> 立即打完当前铺面</span>
+  <span class="pl-ent">fastSkip</span>: <span class="pl-c1">true</span>
+  <span class="pl-c"><span class="pl-c">#</span> 铺面进度控制</span>
+  <span class="pl-ent">chartController</span>: <span class="pl-c1">true</span>
+<span class="pl-c"><span class="pl-c">#</span>修复</span>
+<span class="pl-ent">fix</span>:
+  <span class="pl-c"><span class="pl-c">#</span> 禁止自动更新.opt追加包导致的重启</span>
+  <span class="pl-ent">disableReboot</span>: <span class="pl-c1">true</span>
+  <span class="pl-c"><span class="pl-c">#</span> 强制机台类型为服务器</span>
+  <span class="pl-ent">forceAsServer</span>: <span class="pl-c1">false</span>
+  <span class="pl-c"><span class="pl-c">#</span> 重写延迟</span>
+  <span class="pl-ent">rewriteNoteJudgeTiming</span>:
+    <span class="pl-ent">enable</span>: <span class="pl-c1">false</span>
+    <span class="pl-c"><span class="pl-c">#</span> A判</span>
+    <span class="pl-ent">adjustTiming</span>: <span class="pl-c1">0</span>
+    <span class="pl-c"><span class="pl-c">#</span> B判</span>
+    <span class="pl-ent">judgeTiming</span>: <span class="pl-c1">0</span>
+<span class="pl-c"><span class="pl-c">#</span> 模组设定</span>
+<span class="pl-ent">modSetting</span>:
+  <span class="pl-c"><span class="pl-c">#</span> 展示面板</span>
+  <span class="pl-ent">showPanel</span>: <span class="pl-c1">true</span></pre></div>
+<h4><code class="notranslate">Sinmai-Assist\KeyBindConfig.yml</code></h4>
+<p><code class="notranslate">Mods\Sinmai-Assist.dll</code> 的按键配置文件。</p>
+<p>数字区的前缀为 <code class="notranslate">Alpha</code>，即 <code class="notranslate">Alpha1 ~ Alpha0</code>。小键盘区的前缀为 <code class="notranslate">Keypad</code>。</p>
+<h3>启动脚本</h3>
+<div class="highlight highlight-source-batchfile"><pre class="notranslate"># /min参数去除后可在控制台窗口查看日志
+<span class="pl-k">start</span> /min inject -d -k mai2hook.dll amdaemon.exe -f -c config_common.json config_server.json config_client.json
+
+# 添加参数-screen-fullscreen 1使Sinmai窗口全屏，-screen-width 1920和-screen-height 1080使窗口分辨率为1920*1080
+Sinmai.exe -screen-fullscreen <span class="pl-c1">1</span> -silent-crashes</pre></div>
+<h3>窗口分辨率</h3>
+<p>MelonLoader 加载时分辨率由 <code class="notranslate">Sinmai.exe</code> 的启动参数接管，<code class="notranslate">AquaMai.dll</code> 加载成功后分辨率由 <code class="notranslate">AquaMai.toml</code> 中的设置接管。</p>
+<h3>二维码摄像头</h3>
+<p><code class="notranslate">Sinmai-Assist</code> 内置的 <code class="notranslate">dummyLogin</code> 功能会 hook 特定函数导致 <code class="notranslate">Sinmai-Assist</code> 和 <code class="notranslate">Aquamai</code> 的 <code class="notranslate">customCameraId</code> 功能均失效。</p>
+<p>前者失效表现为检测摄像头时无调用直接失败。后者失效表现为检测摄像头时调用两次后失败。</p>
+<blockquote>
+<p>注：原文未提供可点击 URL；其中的文件名、路径和项目名已按 Markdown 行内代码格式标注。</p>
 </blockquote></div>
 <div style="font-size:small;margin-top:8px;float:right;">所有内容请在允许下转载和截图录屏,评论区需要点击sign up登录github账号解锁</div>
 
