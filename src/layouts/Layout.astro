@@ -1,0 +1,478 @@
+---
+import { Font } from "astro:assets";
+import Snackbar from "@components/atoms/overlay/Snackbar.svelte";
+import ConfigCarrier from "@components/system/ConfigCarrier.astro";
+import UmamiRuntime from "@components/system/UmamiRuntime.astro";
+import { resolveAsset } from "@utils/asset-utils";
+import { createDefaultSchemeStyle } from "@utils/default-scheme-style";
+import { getShellStylesheetHref } from "@utils/shell-stylesheets";
+import {
+	SCHEME_CACHE_KEY,
+	SCHEME_CACHE_VERSION,
+	SPEC_KEY,
+	STYLE_KEY,
+} from "@utils/theme-utils";
+import { pathsEqual, toAbsoluteUrl, url } from "@utils/url-utils";
+import {
+	expressiveCodeConfig,
+	profileConfig,
+	resolvedFontOptions,
+	resolveTextureOptions,
+	resolveUmamiOptions,
+	siteConfig,
+	umamiConfig,
+} from "@/config";
+import type { SidebarPage } from "@/types/sidebarConfig";
+import {
+	AUTO_MODE,
+	BANNER_HEIGHT,
+	BANNER_HEIGHT_EXTEND,
+	BANNER_HEIGHT_HOME,
+	DARK_MODE,
+	DEFAULT_THEME,
+	LIGHT_MODE,
+	MAIN_PANEL_OVERLAPS_BANNER_HEIGHT,
+} from "../constants/constants";
+import { defaultFavicons } from "../constants/icon";
+import type { BannerSourceValue, Favicon } from "../types/config";
+import {
+	createFontRoleStyle,
+	getConfiguredFontRoles,
+} from "../utils/font-options";
+import { resolvePageWidth } from "../utils/responsive-utils";
+import "../styles/main.css";
+import "../styles/font-faces.css";
+
+interface Props {
+	title?: string;
+	banner?: string;
+	ogImage?: string;
+	description?: string;
+	lang?: string;
+	setOGTypeArticle?: boolean;
+	page?: SidebarPage;
+	canonical?: string;
+}
+
+let {
+	title,
+	banner,
+	ogImage,
+	description,
+	lang,
+	setOGTypeArticle,
+	page,
+	canonical,
+} = Astro.props;
+
+const initialPage =
+	page ?? (pathsEqual(Astro.url.pathname, url("/")) ? "home" : undefined);
+
+// `Astro.url` in a static build does not inherit a `site` set through an
+// integration's `updateConfig()` — Astro snapshots the build origin in the
+// build constructor before the `astro:config:setup` hook runs. Derive the
+// absolute URL from `Astro.site` ourselves so og/twitter URLs stay correct.
+const canonicalUrl = new URL(
+	canonical ?? Astro.url.pathname,
+	Astro.site ?? Astro.url,
+);
+function getFirstBannerImage(source: BannerSourceValue | undefined): string {
+	if (!source) return "";
+	if (Array.isArray(source)) return source[0] || "";
+	return source.light[0] || source.dark[0] || "";
+}
+
+function hasBannerImages(source: BannerSourceValue | undefined): boolean {
+	if (!source) return false;
+	if (Array.isArray(source)) return source.length > 0;
+	return source.light.length > 0 || source.dark.length > 0;
+}
+
+const defaultSocialImage =
+	siteConfig.ogImage ||
+	getFirstBannerImage(siteConfig.banner.src.desktop) ||
+	getFirstBannerImage(siteConfig.banner.src.mobile) ||
+	"";
+const candidateOgImage = ogImage || banner || defaultSocialImage;
+const resolvedOgImage = await resolveAsset(candidateOgImage);
+const absoluteOgImage = toAbsoluteUrl(resolvedOgImage, canonicalUrl);
+
+const configHue = siteConfig.themeColor.hue;
+// For the inline script below, which restores a visitor's own color scheme
+// before first paint (the keys and the cache shape live in theme-utils).
+const schemeRestore = {
+	cacheKey: SCHEME_CACHE_KEY,
+	version: SCHEME_CACHE_VERSION,
+	styleKey: STYLE_KEY,
+	specKey: SPEC_KEY,
+	defaultStyle: siteConfig.themeColor.style,
+	defaultSpec: siteConfig.themeColor.spec,
+};
+const lightTheme =
+	expressiveCodeConfig.lightTheme ?? expressiveCodeConfig.theme;
+const darkTheme = expressiveCodeConfig.darkTheme ?? expressiveCodeConfig.theme;
+const defaultWallpaperMode = siteConfig.wallpaperMode.defaultMode;
+const textureOptions = resolveTextureOptions();
+const defaultTexturePreset = textureOptions.defaultPreset;
+const defaultTextureOpacity = textureOptions.defaultOpacity;
+const textureEnabled = textureOptions.enable;
+const textureStylesheetHref = await getShellStylesheetHref("textures");
+const umamiOptions = resolveUmamiOptions(umamiConfig);
+
+const hasDesktopBanner = hasBannerImages(siteConfig.banner.src.desktop);
+const hasMobileBanner = hasBannerImages(siteConfig.banner.src.mobile);
+
+let pageTitle: string;
+if (title) {
+	pageTitle = `${title} - ${siteConfig.title}`;
+} else {
+	pageTitle = `${siteConfig.title} - ${siteConfig.subtitle}`;
+}
+
+const favicons: Favicon[] =
+	siteConfig.favicon.length > 0 ? siteConfig.favicon : defaultFavicons;
+
+if (!lang) {
+	lang = `${siteConfig.lang}`;
+}
+const siteLang = lang.replace("_", "-");
+const fontRoleStyle = createFontRoleStyle(resolvedFontOptions);
+const configuredFontRoles = getConfiguredFontRoles(resolvedFontOptions);
+const defaultSchemeStyle = createDefaultSchemeStyle();
+---
+
+<!DOCTYPE html>
+<html lang={siteLang} class="bg-[var(--page-bg)] transition text-[14px] md:text-[16px]">
+	<head>
+		<style is:inline>@layer properties, theme, base, components, utilities;</style>
+
+		<title>{pageTitle}</title>
+		<meta name="blog-page-title" content={pageTitle} />
+		<link rel="canonical" href={canonicalUrl} />
+
+		<meta charset="UTF-8" />
+		<meta name="description" content={description || pageTitle}>
+		<meta name="author" content={profileConfig.name}>
+
+		<meta property="og:site_name" content={siteConfig.title}>
+		<meta property="og:url" content={canonicalUrl}>
+		<meta property="og:title" content={pageTitle}>
+		<meta property="og:description" content={description || pageTitle}>
+		{absoluteOgImage && <meta property="og:image" content={absoluteOgImage} />}
+		{setOGTypeArticle ? (
+			<meta property="og:type" content="article" />
+		) : (
+			<meta property="og:type" content="website" />
+		)}
+
+		<meta name="twitter:card" content={absoluteOgImage ? "summary_large_image" : "summary"}>
+		<meta property="twitter:url" content={canonicalUrl}>
+		<meta name="twitter:title" content={pageTitle}>
+		<meta name="twitter:description" content={description || pageTitle}>
+		{absoluteOgImage && <meta name="twitter:image" content={absoluteOgImage} />}
+
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<style is:inline set:html={defaultSchemeStyle}></style>
+		{fontRoleStyle && <style is:inline set:html={fontRoleStyle}></style>}
+		{textureStylesheetHref && <link rel="stylesheet" href={textureStylesheetHref} />}
+		{configuredFontRoles.map((role) => (
+			<Font
+				cssVariable={resolvedFontOptions.roles[role].cssVariable as never}
+				preload={resolvedFontOptions.roles[role].preload}
+			/>
+		))}
+		{umamiOptions?.websiteId && umamiOptions.scriptUrl && (
+			<script is:inline async src={umamiOptions.scriptUrl} data-website-id={umamiOptions.websiteId} data-auto-track="true"></script>
+		)}
+				{favicons.map(favicon => (
+			<link rel="icon"
+				href={favicon.src.startsWith('/') ? url(favicon.src) : favicon.src}
+				sizes={favicon.sizes}
+				media={favicon.theme && `(prefers-color-scheme: ${favicon.theme})`}
+			/>
+		))}
+
+		<script is:inline define:vars={{DEFAULT_THEME, LIGHT_MODE, DARK_MODE, AUTO_MODE, BANNER_HEIGHT_EXTEND, configHue, lightTheme, darkTheme, defaultWallpaperMode, defaultTexturePreset, defaultTextureOpacity, textureEnabled, schemeRestore}}>
+			const readPreference = (key) => {
+				try { return localStorage.getItem(key); } catch { return null; }
+			};
+			const theme = readPreference('theme') || DEFAULT_THEME;
+			let isDark = false;
+			switch (theme) {
+				case LIGHT_MODE:
+					document.documentElement.classList.remove('dark');
+					break
+				case DARK_MODE:
+					document.documentElement.classList.add('dark');
+					isDark = true;
+					break
+				case AUTO_MODE:
+					if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+						document.documentElement.classList.add('dark');
+						isDark = true;
+					} else {
+						document.documentElement.classList.remove('dark');
+					}
+			}
+
+			document.documentElement.setAttribute('data-theme', isDark ? darkTheme : lightTheme);
+			const hue = readPreference('hue') || configHue;
+			document.documentElement.style.setProperty('--hue', hue);
+			// A visitor who picked their own colors gets them from the cache that
+			// theme-utils keeps, so the first paint is already right and the color
+			// engine is not downloaded. A miss leaves the site default in place and
+			// theme-utils resolves the scheme after load.
+			try {
+				const schemeCache = JSON.parse(readPreference(schemeRestore.cacheKey) || 'null');
+				const schemeKey = [
+					parseInt(hue, 10),
+					readPreference(schemeRestore.styleKey) || schemeRestore.defaultStyle,
+					readPreference(schemeRestore.specKey) || schemeRestore.defaultSpec,
+				].join('|');
+				const schemeVars = schemeCache && schemeCache.v === schemeRestore.version && schemeCache.key === schemeKey
+					? schemeCache[isDark ? 'dark' : 'light']
+					: null;
+				if (schemeVars) {
+					for (const name in schemeVars) {
+						document.documentElement.style.setProperty(name, schemeVars[name]);
+					}
+				}
+			} catch {}
+			if (readPreference('mc-motion') === 'reduced') {
+				document.documentElement.classList.add('motion-reduced');
+			}
+			const storedWallpaperMode = readPreference('wallpaper-mode');
+			const wallpaperMode = storedWallpaperMode === 'banner' || storedWallpaperMode === 'none'
+				? storedWallpaperMode
+				: defaultWallpaperMode;
+			document.documentElement.dataset.wallpaperMode = wallpaperMode;
+
+			if (textureEnabled) {
+				const storedTexturePreset = readPreference('texture-preset');
+				const validPresets = ['none', 'starlight', 'cyber-dots', 'topography', 'geometric', 'sakura'];
+				const texturePreset = storedTexturePreset && validPresets.includes(storedTexturePreset)
+					? storedTexturePreset
+					: defaultTexturePreset;
+				document.documentElement.dataset.texturePreset = texturePreset;
+				const storedTextureOpacity = readPreference('texture-opacity');
+				const textureOpacity = storedTextureOpacity ? parseFloat(storedTextureOpacity) : defaultTextureOpacity;
+				if (!isNaN(textureOpacity)) {
+					document.documentElement.style.setProperty('--texture-opacity', String(textureOpacity));
+				}
+			}
+
+			let offset = Math.floor(window.innerHeight * (BANNER_HEIGHT_EXTEND / 100));
+			offset = offset - offset % 4;
+			document.documentElement.style.setProperty('--banner-height-extend', `${offset}px`);
+		</script>
+		<style define:vars={{
+			configHue,
+			'page-width': resolvePageWidth(),
+		}}></style>
+
+		<slot name="head"></slot>
+		<link rel="alternate" type="application/rss+xml" title={profileConfig.name} href={`${Astro.site}rss.xml`}/>
+		<link rel="alternate" type="application/atom+xml" title={profileConfig.name} href={`${Astro.site}atom.xml`}/>
+	</head>
+	<body
+		class="min-h-screen transition"
+		data-current-page={initialPage}
+		data-banner-visible="false"
+		data-banner-layout="compact"
+		data-banner-top-app-bar="false"
+		data-banner-has-desktop={String(hasDesktopBanner)}
+		data-banner-has-mobile={String(hasMobileBanner)}
+	>
+		<ConfigCarrier></ConfigCarrier>
+		{umamiOptions?.shareUrl && <UmamiRuntime />}
+		{textureEnabled && (
+			<div
+				id="m3e-texture-canvas"
+				class="fixed inset-0 pointer-events-none -z-20 transition-opacity duration-500"
+				aria-hidden="true"
+			></div>
+		)}
+		<Snackbar client:only="svelte"></Snackbar>
+		<slot />
+		<div id="page-height-extend" class="hidden h-[300vh]"></div>
+	</body>
+</html>
+
+<script>
+	const awayTitle = "(｡•́︿•̀｡) 不要走！";
+	const welcomeTitle = "♪ (＾▽＾) 欢迎回来";
+	let returnTimer: number | undefined;
+	const resetTitle = () => {
+		window.clearTimeout(returnTimer);
+		const original = document.querySelector("meta[name='blog-page-title']")?.getAttribute("content");
+		document.title = document.hidden ? awayTitle : (original ?? document.title);
+	};
+
+	document.addEventListener("visibilitychange", () => {
+		resetTitle();
+		if (!document.hidden) {
+			document.title = welcomeTitle;
+			returnTimer = window.setTimeout(resetTitle, 1800);
+		}
+	});
+	document.addEventListener("swup:page:view", resetTitle);
+</script>
+
+<style lang="stylus" is:global>
+@import "../styles/variables.styl"
+</style>
+
+<style is:global define:vars={{
+	'banner-height-home': `${BANNER_HEIGHT_HOME}vh`,
+	'banner-height': `${BANNER_HEIGHT}vh`,
+	'banner-panel-overlap': `${MAIN_PANEL_OVERLAPS_BANNER_HEIGHT}rem`,
+}}>
+@reference "../styles/main.css";
+	@layer components {
+		:root {
+			--banner-stage-height: var(--banner-height-home);
+			--banner-content-top: calc(var(--banner-stage-height) - var(--banner-panel-overlap));
+		}
+		#main-layout {
+			top: 5.5rem;
+			transition: top var(--m3e-duration-long) var(--m3e-easing-standard);
+		}
+		body[data-banner-layout="banner"] #main-layout { top: var(--banner-content-top); }
+		body[data-banner-layout="banner"] #top-row { height: calc(var(--banner-stage-height) - 4.5rem); }
+		.navbar-hidden { opacity: 0; transform: translateY(-4rem); }
+	}
+	@media (min-width: 1024px) {
+		html[data-wallpaper-mode="banner"] body[data-banner-has-desktop="true"] #main-layout { top: var(--banner-content-top); }
+		html[data-wallpaper-mode="banner"] body[data-banner-has-desktop="true"] #top-row { height: calc(var(--banner-stage-height) - 4.5rem); }
+	}
+	@media (max-width: 1023.98px) {
+		:root { --banner-stage-height: max(70vh, 28rem); }
+		@media (max-width: 479.98px) { :root { --banner-panel-overlap: var(--m3e-space-2); } }
+		@media (min-width: 480px) and (max-width: 767.98px) { :root { --banner-panel-overlap: var(--m3e-space-2); } }
+		html[data-wallpaper-mode="banner"] body[data-current-page="home"][data-banner-has-mobile="true"] #main-layout { top: var(--banner-content-top); }
+		html[data-wallpaper-mode="banner"] body[data-current-page="home"][data-banner-has-mobile="true"] #top-row { height: calc(var(--banner-stage-height) - 4.5rem); }
+		body[data-banner-layout="compact"] #top-row { height: auto; }
+	}
+	@media (min-width: 480px) and (max-width: 767.98px) { :root { --banner-stage-height: max(75vh, 31.25rem); } }
+	@media (min-width: 768px) and (max-width: 1023.98px) { :root { --banner-stage-height: max(70vh, 31.25rem); } }
+</style>
+
+<script>
+import { initLastUpdatedNotices } from "../utils/last-updated-notice";
+import {getHue, getStoredTheme, setHue, setTheme} from "../utils/setting-utils";
+import { WALLPAPER_MODE_CHANGE_EVENT, BANNER_HEIGHT, BANNER_HEIGHT_EXTEND } from "../constants/constants";
+import { copyPageLink } from "../utils/copy-page-link";
+
+function setClickOutsideToClose(panel: string, ignores: string[]) {
+	document.addEventListener('click', event => {
+		const panelDom = document.getElementById(panel);
+		const target = event.target;
+		if (!(target instanceof Node)) return;
+		for (const ignore of ignores) {
+			const element = document.getElementById(ignore);
+			if (element === target || element?.contains(target)) return;
+		}
+		if (panelDom) panelDom.classList.add('float-panel-closed');
+	});
+}
+setClickOutsideToClose('display-setting', ['display-setting', 'display-settings-switch']);
+setClickOutsideToClose('search-panel', ['search-panel', 'search-bar', 'search-switch']);
+
+function loadTheme() { setTheme(getStoredTheme()); }
+function loadHue() { setHue(getHue()); }
+
+function init() {
+	loadHue();
+	loadTheme();
+}
+init();
+initLastUpdatedNotices();
+
+document.addEventListener("click", async (event) => {
+	const target = event.target;
+	if (!(target instanceof Element) || !target.closest("#copy-post-link")) return;
+
+	void copyPageLink();
+});
+
+const setup = () => {
+	if (!window.swup || window.__shironeNavigationBound) return;
+	window.__shironeNavigationBound = true;
+	let scrollStarted = false;
+	let visitActive = false;
+	let finishTimer: number | undefined;
+	function finishVisit() {
+		if (!visitActive) return;
+		visitActive = false;
+		window.clearTimeout(finishTimer);
+		finishTimer = window.setTimeout(() => {
+			document.getElementById('page-height-extend')?.classList.add('hidden');
+		}, 200);
+	}
+	window.swup.hooks.on('link:click', () => document.documentElement.style.setProperty('--content-delay', '0ms'));
+	window.swup.hooks.on('visit:start', () => {
+		window.clearTimeout(finishTimer);
+		visitActive = true;
+		scrollStarted = false;
+		document.getElementById('page-height-extend')?.classList.remove('hidden');
+	});
+	window.swup.hooks.on('visit:end', () => { if (!scrollStarted) finishVisit(); });
+	window.swup.hooks.on('visit:abort', finishVisit);
+	if (window.swup.hooks.exists('scroll:end')) {
+		window.swup.hooks.on('scroll:start', () => { if (visitActive) scrollStarted = true; });
+		window.swup.hooks.on('scroll:end', finishVisit);
+	}
+};
+if (window.swup?.hooks) setup();
+else document.addEventListener('swup:enable', setup, { once: true });
+
+const backToTopBtn = document.getElementById('back-to-top-btn');
+function scrollFunction() {
+	const scrollTop = Math.max(document.body.scrollTop, document.documentElement.scrollTop);
+	const backToTopThreshold = window.innerHeight * (BANNER_HEIGHT / 100);
+	backToTopBtn?.classList.toggle('hide', scrollTop <= backToTopThreshold);
+	const bannerVisible = document.body.dataset.bannerVisible === 'true';
+	const navbar = document.getElementById('navbar');
+	const bannerStage = document.getElementById('banner-wrapper');
+	const bannerBottom = bannerStage?.getBoundingClientRect().height ?? 0;
+	const overBanner = bannerVisible && scrollTop < Math.max(0, bannerBottom - 64);
+	document.body.dataset.bannerScrolled = String(!overBanner);
+	navbar?.classList.toggle('top-app-bar--transparent', overBanner);
+	navbar?.classList.toggle('top-app-bar--scrolled', scrollTop > 16);
+}
+window.addEventListener('scroll', scrollFunction, { passive: true });
+window.addEventListener('resize', () => {
+	let offset = Math.floor(window.innerHeight * (BANNER_HEIGHT_EXTEND / 100));
+	offset = offset - offset % 4;
+	document.documentElement.style.setProperty('--banner-height-extend', `${offset}px`);
+	scrollFunction();
+});
+new MutationObserver(scrollFunction).observe(document.body, { attributes: true, attributeFilter: ['data-banner-visible', 'data-banner-layout'] });
+window.addEventListener(WALLPAPER_MODE_CHANGE_EVENT, () => requestAnimationFrame(scrollFunction));
+document.addEventListener('swup:page:view', scrollFunction);
+scrollFunction();
+</script>
+
+<script>
+import { bindFancyboxRuntime } from "../utils/fancybox-runtime";
+import { applyStoredLayoutMode } from "../utils/layout-mode";
+import { packMasonry, setupMasonry } from "../utils/masonry";
+
+bindFancyboxRuntime();
+
+let disconnectPostList: (() => void) | undefined;
+const syncPostList = () => {
+	disconnectPostList?.();
+	disconnectPostList = undefined;
+	const container = document.getElementById("post-list");
+	if (!container) return;
+	applyStoredLayoutMode(container);
+	disconnectPostList = setupMasonry(container);
+	void document.fonts?.ready.then(() => {
+		if (container.isConnected) packMasonry(container);
+	});
+};
+document.addEventListener("swup:content:replace", syncPostList);
+syncPostList();
+</script>

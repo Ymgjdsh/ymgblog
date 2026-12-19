@@ -1,0 +1,26 @@
+---
+import Pagination from "@components/molecules/Pagination.astro";
+import PostPage from "@components/organisms/PostPage.astro";
+import type { GetStaticPaths } from "astro";
+import { postListConfig } from "@/config/postListConfig";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+import { getListedPosts } from "../utils/content-utils";
+import { normalizePageSize } from "../utils/pagination";
+
+export const getStaticPaths = (async ({ paginate }) => {
+	const allBlogPosts = await getListedPosts();
+	return paginate(allBlogPosts, {
+		pageSize: normalizePageSize(postListConfig.pageSize),
+	});
+}) satisfies GetStaticPaths;
+// https://github.com/withastro/astro/issues/6507#issuecomment-1489916992
+
+const { page } = Astro.props;
+
+const len = page.data.length;
+---
+
+<MainGridLayout page="home">
+    <PostPage page={page}></PostPage>
+    <Pagination class="mx-auto onload-animation" page={page} style={`animation-delay: calc(var(--content-delay) + ${(len)*50}ms)`}></Pagination>
+</MainGridLayout>

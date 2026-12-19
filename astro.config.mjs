@@ -1,35 +1,11 @@
-// @ts-check
+import { defineConfig } from "astro/config";
+import shirones from "./src/integration/index.ts";
 
-import mdx from '@astrojs/mdx';
-import sitemap from '@astrojs/sitemap';
-import { defineConfig, fontProviders } from 'astro/config';
-
-// https://astro.build/config
+// The integration drives every mode, this repository included: integrations,
+// fonts, markdown, vite aliases/plugins, trailingSlash and the image endpoint
+// all come from `src/integration/` and `src/config/integrationsConfig.ts`.
+// Do not re-add per-mode config here — update `src/config/` so both modes
+// stay in lockstep (see `src/config/README.md`).
 export default defineConfig({
-	site: 'https://example.com',
-	integrations: [mdx(), sitemap()],
-	fonts: [
-		{
-			provider: fontProviders.local(),
-			name: 'Atkinson',
-			cssVariable: '--font-atkinson',
-			fallbacks: ['sans-serif'],
-			options: {
-				variants: [
-					{
-						src: ['./src/assets/fonts/atkinson-regular.woff'],
-						weight: 400,
-						style: 'normal',
-						display: 'swap',
-					},
-					{
-						src: ['./src/assets/fonts/atkinson-bold.woff'],
-						weight: 700,
-						style: 'normal',
-						display: 'swap',
-					},
-				],
-			},
-		},
-	],
+	integrations: [shirones()],
 });

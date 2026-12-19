@@ -1,0 +1,40 @@
+/*
+ * Tailwind Typography emits prose heading metrics in the utilities layer.
+ * This scoped bridge keeps Markdown heading rhythm tokenized without changing
+ * the ownership or cascade layer of the broader Markdown component styles.
+ */
+.markdown-content
+  :is(h1, h2, h3):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  margin-top: var(--m3e-space-4);
+  margin-bottom: var(--m3e-space-2);
+}
+
+.markdown-content
+  > :is(h1, h2, h3):first-child:not(:where([class~="not-prose"], [class~="not-prose"] *)),
+.markdown-content
+  > section:first-child
+  > :is(h1, h2, h3):first-child:not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  margin-top: 0;
+}
+
+/*
+ * Tailwind Typography defaults inline code to font-weight 600, which is also
+ * the default weight of <strong>. Author emphasis such as **`code`** therefore
+ * has no visible effect. Let code follow the surrounding text weight instead:
+ * plain inline code stays at the body weight, <strong>/<em> keep their meaning,
+ * and block code (pre → 400) remains the baseline.
+ */
+.markdown-content code {
+  font-weight: inherit;
+}
+
+.markdown-content blockquote:not(:where(.not-prose, .not-prose *)) {
+  font-style: normal;
+  font-weight: inherit;
+  border-inline-start-color: transparent;
+
+  p:first-of-type::before,
+  p:last-of-type::after {
+    content: none;
+  }
+}

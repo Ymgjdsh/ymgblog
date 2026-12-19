@@ -22,3 +22,14 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Local theme references and generated files
+/.content-backup/
+/src/content/blog/issue-23.md
+/src/content/blog/issue-49.md
+/src/content/blog/issue-59.md
+/Secrethole-main/
+/Shirone-main/
+/giscus-main/
+.shirones/
+src/assets/fonts/.subset/

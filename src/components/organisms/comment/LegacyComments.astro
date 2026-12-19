@@ -1,0 +1,53 @@
+---
+import Card from "@components/atoms/display/Card.svelte";
+import sanitizeHtml from "sanitize-html";
+import archive from "@/data/legacy-comments.json";
+
+interface Props { slug: string }
+type ArchivedComment = (typeof archive)[keyof typeof archive][number];
+const { slug } = Astro.props;
+const comments = (archive as Record<string, ArchivedComment[]>)[slug] ?? [];
+const formatDate = new Intl.DateTimeFormat("zh-CN", {
+	dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Shanghai",
+});
+
+function cleanBody(body: string) {
+	return sanitizeHtml(body, {
+		allowedTags: [...sanitizeHtml.defaults.allowedTags, "img", "del", "details", "summary"],
+		allowedAttributes: { a: ["href", "title"], img: ["src", "alt", "title", "loading"] },
+		allowedSchemes: ["https", "http", "mailto"],
+		allowProtocolRelative: false,
+		transformTags: { img: sanitizeHtml.simpleTransform("img", { loading: "lazy" }) },
+	});
+}
+---
+
+{comments.length > 0 && (
+	<Card color="var(--card-bg)" radius="l" class="mb-4 p-5 md:p-7">
+		<details class="legacy-comments" open={comments.length <= 8}>
+			<summary>历史评论（{comments.length}）</summary>
+			<ol>
+				{comments.map(({ author, time, url, body }) => (
+					<li data-legacy-comment>
+						<header>
+							<a href={"https://github.com/" + encodeURIComponent(author)}>{author}</a>
+							<time datetime={time}>{formatDate.format(new Date(time))}</time>
+							<a href={url}>查看原评论</a>
+						</header>
+						<div class="legacy-body" set:html={cleanBody(body)} />
+					</li>
+				))}
+			</ol>
+		</details>
+	</Card>
+)}
+
+<style>
+	.legacy-comments summary { cursor: pointer; font: var(--m3e-type-title-medium); }
+	.legacy-comments li { border-top: 1px solid var(--outline-variant); margin-top: 1rem; padding-top: 1rem; overflow-wrap: anywhere; }
+	.legacy-comments header { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-bottom: .5rem; color: var(--on-surface-variant); font: var(--m3e-type-body-small); }
+	.legacy-comments a, .legacy-body :global(a) { color: var(--primary); text-decoration: underline; }
+	.legacy-body :global(p + p) { margin-top: .5rem; }
+	.legacy-body :global(pre), .legacy-body :global(table) { max-width: 100%; overflow: auto; }
+	.legacy-body :global(img) { max-width: 100%; height: auto; }
+</style>
