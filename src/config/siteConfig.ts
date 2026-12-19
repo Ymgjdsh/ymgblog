@@ -70,9 +70,9 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 		homeText: {
 			// 仅在首页 Banner 中显示，标题与副标题会上下居中排列。
 			enable: true,
-			title: "YMgjdsh",
+			title: "Keep you waiting,huh?",
 			subtitle: [
-				"个人博客",
+				"Wecome to 我的秘密基地",
 			],
 			typewriter: {
 				// 副标题逐字显示；关闭后直接显示完整副标题。
